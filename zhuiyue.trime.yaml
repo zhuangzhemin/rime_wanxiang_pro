@@ -17,7 +17,7 @@ height:
 
 #键盘高度
 round_corner:
-  1: &round1 20 #按键圆角半径
+  1: &round1 8 #按键圆角半径
   2: &round2 8 #候选窗口圆角
   3: &round3 12 #回车键圆角
   
@@ -30,7 +30,7 @@ style:
   candidate_padding: 5  #候选项内边距
   candidate_spacing: 0.5  #候选间距
   candidate_text_size: 18  #候选字号
-  candidate_use_cursor: true #高亮候选项
+  candidate_use_cursor: false #高亮候选项
   candidate_view_height: 28 #候选区高度
   color_scheme: dark #配色方案
   comment_font: comment.ttf #编码提示字体
@@ -67,14 +67,14 @@ style:
   window: #悬浮窗口组件
     - {start: "", move: '⌨', end: ""}
     - {start: "", composition: "%s", end: "", letter_spacing: 0} #letter_spacing需要>=Android5.0。TODO: 不爲0時，會導致不換行的問題
-    - {start: "\n", label: "%s.", candidate: "%s", comment: " %s", end: "", sep: " "}
+    - {start: "\n", label: "%s", candidate: "%s", comment: " %s", end: "", sep: " "}
   key_font: symbol.ttf #键盘字体
   key_height: *jpgd4 #键高
   key_long_text_size: 12 #长标签字号
   key_text_size: 20 #键字号
   key_width: 10.0 #键宽，占屏幕宽的百分比
   keyboards: [.default, default, letter, number]
-  label_text_size: 20 #标签字号
+  label_text_size: 14 #标签字号
   label_font: label.ttf #编标签字体
   latin_font: latin.ttf #西文本体
   latin_locale: en_US #西文语言
@@ -241,10 +241,10 @@ liquid_keyboard:
     position: right  # 摆放位置（在滚动区域的……） top|bottom|left|right
     keys:  # 按键（显示名称为对应的label，不能放太多）
       - liquid_keyboard_exit
-      - liquid_keyboard_tabes
+      - clipboard
       - BackSpace1
       - Return1
-  keyboards: [emoji, math, ascii, cn, clipboard, history, list , tabs, table, symbol, ids , pinyin, jp, unit, exit, grease, rusa, korea, lation, yinbiao]  #tab列表
+  keyboards: [emoji, math, ascii, cn, history, list , tabs, table, symbol, ids , pinyin, jp, unit, exit, grease, rusa, korea, lation, yinbiao]  #tab列表
   tabs:
     name: 更多
     type: TABS
@@ -254,9 +254,6 @@ liquid_keyboard:
   emoji:
     type: SINGLE
     keys: "🙂😂🤣😆🙃😅🥺🙈🙉🙊☹😑😄🤐😨😱🌚🌝🤔❤💔🌹💣👌👍😣😥😮🙄😏😕😯😪😫😴😌🤑😉😋😎😍😘😚😛😜😝😒😓😔😲😷🤒😇🤓🤗🤕🙁😖😞😟😤😢😭😦😧😨😩😬😰😳😵😡😠☝✌🖕👎🙏🤘👏💪💋☘🍀🌸☕🍵🍺🍻🍦🍬🍚🍜🍲🍖🎂💤"
-  clipboard:
-    type: CLIPBOARD
-    name: 剪贴
   draft:
     type: DRAFT
     name: 草稿
@@ -397,14 +394,14 @@ preset_keyboards:
     - {click: 'n', long_click: ':'}
     - {click: 'm', long_click: ";"}
     - {click: BackSpace, swipe_up: Escape, width: 15}
-    - {click: Mode_switch, long_click: Menu, height: 43, width: 12.5}
-    - {click: Control_L, width: 12.5}
+    - {click: Mode_switch, long_click: Menu, height: 43, width: 15}
+    - {click: Control_L, width: 10}
     - {click: ',', long_click: "/", has_menu: Page_Up, width: 10}
-    #- {click: space, long_click: VOICE_ASSIST, swipe_up: Tab, width: 25}
-    - {click: space, long_click: VOICE_ASSIST, width: 25}
+    - {click: space, long_click: VOICE_ASSIST, swipe_up: Tab, width: 30}
+    #- {click: space, long_click: VOICE_ASSIST, width: 30}
     - {click: '.', long_click: '?', has_menu: Page_Down, width: 10}
     - {click: Keyboard_number_36keys, long_click: liquid_keyboard_tabes, width: 10}
-    - {click: Return, long_click: Candidate_switch, width: 20}
+    - {click: Return, long_click: Candidate_switch, width: 15}
 
   letter:
     name: 英文36键
@@ -450,7 +447,7 @@ preset_keys:
   EXPLORER: {label: 浏览器, send: EXPLORER}
   MUSIC: {label: 音乐, send: MUSIC}
   POWER: {label: 电源, send: POWER}
-  SEARCH: {label: 搜寻, send: Find}
+  SEARCH: {label: 搜寻, send: SEARCH}
   SLEEP: {label: 休眠, send: SLEEP}
   VOICE_ASSIST: {label: '🎤', functional: true, send: VOICE_ASSIST}
   VOICE_ASSIST1: {label: 语音, functional: true, send: VOICE_ASSIST}
@@ -485,9 +482,10 @@ preset_keys:
   cut: {label: ✁, functional: false, send: Control+x}
   copy: {label: ❐, functional: false, send: Control+c}
   paste: {label: ▣, functional: false, send: Control+v}
-  paste_clip: {label: 粘贴, send: function, command: clipboard}
+  paste_clip: {label: 粘贴, send: FUNCTION, command: clipboard}
   paste_text: {label: 貼上文本, send: Control+Shift+Alt+v} #>=Android 6.0
   share_text: {label: 分享文本, send: Control+Alt+s} #>=Android 6.0
+  clipboard: {label: 剪贴, send: FUNCTION, command: clipboard_window, option: '0'}
   redo: {label: 重做, functional: false, send: Control+Shift+z} #>=Android 6.0
   undo: {label: 撤銷, functional: false, send: Control+z} #>=Android 6.0
   delimiter: {label: 分词, text: ''''}
@@ -507,17 +505,17 @@ preset_keys:
   Keyboard_number_36keys: {label: 123, send: Eisu_toggle, select: number}
   Keyboard_default: {label: 返回, send: Eisu_toggle, select: .default}
   Keyboard_switch: {label: 鍵盤, send: Eisu_toggle, select: .next}
-  liquid_keyboard_switch: { toggle: _liquid_keyboard, send: Mode_switch, states: [ 更多, 更多 ] }
-  liquid_keyboard_exit: {label: 返回, send: function, command: liquid_keyboard, option: "-1"}  #退出liquidkeyboard
-  liquid_keyboard_emoji: { label: 🙂, send: function, command: liquid_keyboard, option: "emoji" }
-  liquid_keyboard_clipboard: { label: 剪贴, send: function, command: liquid_keyboard, option: "剪贴" }
-  liquid_keyboard_tabes: { label: 更多, send: function, command: liquid_keyboard, option: "更多" }
+  liquid_keyboard_switch: { toggle: _liquid_keyboard, send: SWITCH_CHARSET, states: [ 更多, 更多 ] }
+  liquid_keyboard_exit: {label: 返回, send: FUNCTION, command: liquid_keyboard, option: "-1"}  #退出liquidkeyboard
+  liquid_keyboard_emoji: { label: 🙂, send: FUNCTION, command: liquid_keyboard, option: "emoji" }
+  liquid_keyboard_clipboard: { label: 剪贴, send: FUNCTION, command: liquid_keyboard, option: "剪贴" }
+  liquid_keyboard_tabes: { label: 更多, send: FUNCTION, command: liquid_keyboard, option: "更多" }
   # rime状态
-  Mode_switch: {toggle: ascii_mode, functional: false, send: Mode_switch, states: [ 中文, En ]}
-  Zenkaku_Hankaku: {toggle: full_shape, send: Mode_switch, states: [ ◖, ● ]}
-  Henkan: {toggle: simplification, send: Mode_switch, states: [ 繁, 简 ]}
-  Charset_switch: {toggle: extended_charset, send: Mode_switch, states: [ 常用, 扩展集 ]}
-  Punct_switch: {toggle: ascii_punct, send: Mode_switch, states: [ 。，, ．， ]}
+  Mode_switch: {toggle: ascii_mode, functional: false, send: SWITCH_CHARSET, states: [ 中文, En ]}
+  Zenkaku_Hankaku: {toggle: full_shape, send: SWITCH_CHARSET, states: [ ◖, ● ]}
+  Henkan: {toggle: simplification, send: SWITCH_CHARSET, states: [ 繁, 简 ]}
+  Charset_switch: {toggle: extended_charset, send: SWITCH_CHARSET, states: [ 常用, 扩展集 ]}
+  Punct_switch: {toggle: ascii_punct, send: SWITCH_CHARSET, states: [ 。，, ．， ]}
   # trime设置
   IME_switch: {label: 🌐, send: LANGUAGE_SWITCH} #彈出對話框選擇輸入法
   IME_last: {label: 上一输入法, send: LANGUAGE_SWITCH, select: .last} #直接切換到上一輸入法
@@ -527,31 +525,31 @@ preset_keys:
   Schema_Eng: {label: En, functional: true, send: Control+Shift+0}
   Color_switch: {label: 配色, functional: false, send: PROG_RED}
 
-  Help: {label: 说明, send: Help}
+  Help: {label: 说明, send: HELP}
   Info: {label: 关于, send: INFO}
-  Menu: {label: ❖, functional: false, send: Menu}
+  Menu: {label: ❖, functional: false, send: MENU}
   Settings: {label: 设置, functional: false, send: SETTINGS}
   Color_settings: {label: ◲, send: SETTINGS, option: "color"}
   Theme_settings: {label: ⛶, send: SETTINGS, option: "theme"}
   Schema_settings: {label: 方案, send: SETTINGS, option: "schema"}
-  Candidate_switch: {toggle: _hide_candidate, send: Mode_switch, states: [ ☐, ─ ]}
-  Candidate_switch1: {label: 候选, toggle: _hide_candidate, send: Mode_switch, states: [有候选, 无候选] }
-  Comment_switch: {toggle: _hide_comment, send: Mode_switch, states: [ 有註釋, 無註釋]}
-  Hint_switch: {toggle: _hide_key_hint, send: Mode_switch, states: [ 有助記, 無助記]}
+  Candidate_switch: {toggle: _hide_candidate, send: SWITCH_CHARSET, states: [ ☐, ─ ]}
+  Candidate_switch1: {label: 候选, toggle: _hide_candidate, send: SWITCH_CHARSET, states: [有候选, 无候选] }
+  Comment_switch: {toggle: _hide_comment, send: SWITCH_CHARSET, states: [ 有註釋, 無註釋]}
+  Hint_switch: {toggle: _hide_key_hint, send: SWITCH_CHARSET, states: [ 有助記, 無助記]}
 
   # trime命令
-  Date: {label: 日期, send: function, command: date, option: " yyyy-MM-dd "}
-  Time: {label: 時間, send: function, command: date, option: "HH:mm:ss"} #時間： date 格式
-  TrimeApp: {label: 同文, send: function, command: run, option: "com.osfans.trime"} #運行程序: run 包名
-  TrimeCmp: {label: 同文組件, send: function, command: run, option: "com.osfans.trime/.Pref"} #運行程序指定組件: run 包名/組件名
-  Homepage: {label: 同文主頁, send: function, command: run, option: "https://github.com/osfans/trime"} #查看網頁: run 網址
-  Wiki: {label: 維基, send: function, command: run, option: "https://zh.wikipedia.org/wiki/%s"} #搜索網頁: %s或者%1$s爲當前字符
-  Google: {label: 谷歌, send: function, command: run, option: "https://www.google.com/search?q=%s"} #搜索網頁: %s或者%1$s爲當前字符
-  MoeDict: {label: 萌典, send: function, command: run, option: "https://www.moedict.tw/%3$s"} #搜索網頁: %3$s爲光標前字符
-  Baidu: {label: 百度搜索, send: function, command: run, option: "https://www.baidu.com/s?wd=%4$s"} #搜索網頁: %4s爲光標前所有字符
-  Zdic: {label: 漢典, send: function, command: run, option: "http://www.zdic.net/sousuo/?q=%1$s"} #搜索網頁: %s或者%1$s爲當前字符
-  Zdic2: {label: 漢典, send: function, command: run, option: "http://www.zdic.net/sousuo/?q=%2$s"} #搜索網頁: %2$s爲當前輸入的編碼
-  WebSearch: {label: 搜索網頁, send: function, command: web_search, option: "%4$s"} #搜索，其他view、dial、edit、search等intent，參考安卓的intent文檔：https://developer.android.com/reference/android/content/Intent.html
+  Date: {label: 日期, send: FUNCTION, command: date, option: " yyyy-MM-dd "}
+  Time: {label: 時間, send: FUNCTION, command: date, option: "HH:mm:ss"} #時間： date 格式
+  TrimeApp: {label: 同文, send: FUNCTION, command: run, option: "com.osfans.trime"} #運行程序: run 包名
+  TrimeCmp: {label: 同文組件, send: FUNCTION, command: run, option: "com.osfans.trime/.Pref"} #運行程序指定組件: run 包名/組件名
+  Homepage: {label: 同文主頁, send: FUNCTION, command: run, option: "https://github.com/osfans/trime"} #查看網頁: run 網址
+  Wiki: {label: 維基, send: FUNCTION, command: run, option: "https://zh.wikipedia.org/wiki/%s"} #搜索網頁: %s或者%1$s爲當前字符
+  Google: {label: 谷歌, send: FUNCTION, command: run, option: "https://www.google.com/search?q=%s"} #搜索網頁: %s或者%1$s爲當前字符
+  MoeDict: {label: 萌典, send: FUNCTION, command: run, option: "https://www.moedict.tw/%3$s"} #搜索網頁: %3$s爲光標前字符
+  Baidu: {label: 百度搜索, send: FUNCTION, command: run, option: "https://www.baidu.com/s?wd=%4$s"} #搜索網頁: %4s爲光標前所有字符
+  Zdic: {label: 漢典, send: FUNCTION, command: run, option: "http://www.zdic.net/sousuo/?q=%1$s"} #搜索網頁: %s或者%1$s爲當前字符
+  Zdic2: {label: 漢典, send: FUNCTION, command: run, option: "http://www.zdic.net/sousuo/?q=%2$s"} #搜索網頁: %2$s爲當前輸入的編碼
+  WebSearch: {label: 搜索網頁, send: FUNCTION, command: web_search, option: "%4$s"} #搜索，其他view、dial、edit、search等intent，參考安卓的intent文檔：https://developer.android.com/reference/android/content/Intent.html
   
   Left1: {label: '⇦', send: Control+Left, repeatable: true, functional: false}
   Right1: {label: '⇨', send: Control+Right, repeatable: true, functional: false}
@@ -567,6 +565,4 @@ preset_keys:
   num8: { label: 8, send: 8 }
   num9: { label: 9, send: 9 }
   num0: { label: 0, send: 0 }
-
-
 
